@@ -2,29 +2,11 @@
 
 ShopGood is a full-stack ecommerce MVP built to demonstrate how I approach product thinking, system design, user experience, backend architecture, and practical execution across a modern web stack.
 
-The project is inspired by large-scale online shopping platforms and focuses on the flows that matter most in a real-world commerce product: browsing, product discovery, authentication, cart and wishlist handling, checkout, orders, account management, and admin-side catalog operations.
-
-It is intentionally built as a 3-tier client-server application:
+It is built as a 3-tier client-server application:
 
 - Frontend server
 - Backend server
 - Database server
-
-This repository is the result of building a usable commerce MVP from scratch with an emphasis on clear structure, pragmatic engineering, and deployable architecture rather than just visual mockups.
-
-## Why I Built This
-
-I built ShopGood to showcase end-to-end product engineering skills in one project:
-
-- designing a multi-tier application architecture
-- building a modern React frontend
-- designing and implementing a REST API
-- structuring backend business logic cleanly
-- integrating MongoDB-ready persistence
-- balancing MVP speed with maintainable code
-- thinking from both customer and admin perspectives
-
-The goal was not to create a toy storefront. The goal was to build something that feels like a credible ecommerce product foundation.
 
 ## What The Product Includes
 
@@ -174,7 +156,7 @@ This let me keep the application usable immediately while still building toward 
 ### 1. Clone the repository
 
 ```bash
-git clone <your-repo-url>
+git clone https://github.com/aryanipb/shopgood.git
 cd shopgood
 ```
 
@@ -322,15 +304,3 @@ It covers:
 - environment variables
 - seeding
 - release checklist
-
-## Closing Summary
-
-ShopGood demonstrates how I build a product across the full stack:
-
-- translating an idea into a structured system
-- making practical engineering tradeoffs
-- building both customer and admin workflows
-- organizing code for iteration
-- delivering a usable product, not just isolated features
-
-If you are reviewing this project for hiring, freelance, collaboration, or incubation, the best way to evaluate it is to run it locally and walk through the testing checklist above.
