@@ -1,0 +1,80 @@
+export const featuredProducts = [
+  {
+    id: "sku-wireless-headset",
+    slug: "auralux-pro-wireless-headset",
+    name: "Auralux Pro Wireless Headset",
+    category: "Electronics",
+    brand: "Auralux",
+    price: 129.99,
+    originalPrice: 179.99,
+    rating: 4.7,
+    reviews: 1284,
+    badge: "Top Rated",
+    description: "Immersive wireless audio with focused noise reduction and all-day comfort."
+  },
+  {
+    id: "sku-standing-desk",
+    slug: "nordfold-standing-desk",
+    name: "NordFold Standing Desk",
+    category: "Home Office",
+    brand: "NordFold",
+    price: 349.99,
+    originalPrice: 449.99,
+    rating: 4.6,
+    reviews: 642,
+    badge: "Best Deal",
+    description: "Motorized standing desk with memory presets and cable management."
+  },
+  {
+    id: "sku-travel-backpack",
+    slug: "atlas-carry-travel-backpack",
+    name: "Atlas Carry Travel Backpack",
+    category: "Travel",
+    brand: "Atlas Carry",
+    price: 89.99,
+    originalPrice: 119.99,
+    rating: 4.8,
+    reviews: 934,
+    badge: "Popular",
+    description: "Structured travel backpack with laptop sleeve and modular packing zones."
+  },
+  {
+    id: "sku-coffee-maker",
+    slug: "brewcraft-precision-coffee-maker",
+    name: "BrewCraft Precision Coffee Maker",
+    category: "Kitchen",
+    brand: "BrewCraft",
+    price: 159.99,
+    originalPrice: 229.99,
+    rating: 4.5,
+    reviews: 518,
+    badge: "Limited Offer",
+    description: "Programmable coffee brewer with thermal carafe and precision temperature control."
+  },
+  {
+    id: "sku-running-shoes",
+    slug: "stridelab-velocity-running-shoes",
+    name: "Stridelab Velocity Running Shoes",
+    category: "Fashion",
+    brand: "Stridelab",
+    price: 109.99,
+    originalPrice: 149.99,
+    rating: 4.4,
+    reviews: 476,
+    badge: "New Arrival",
+    description: "Lightweight cushioned running shoes built for daily training and travel."
+  },
+  {
+    id: "sku-smart-lamp",
+    slug: "lumaforge-smart-ambient-lamp",
+    name: "LumaForge Smart Ambient Lamp",
+    category: "Home",
+    brand: "LumaForge",
+    price: 74.99,
+    originalPrice: 99.99,
+    rating: 4.3,
+    reviews: 281,
+    badge: "Editor's Pick",
+    description: "Voice-ready smart lamp with scenes, schedules, and warm-cool light control."
+  }
+];

@@ -1,0 +1,161 @@
+SHOPGOOD PROJECT LOG
+Date started: 2026-03-25
+Project type: 3-tier client-server ecommerce MVP
+
+CORE OBJECTIVE
+Build ShopGood as a usable MVP of a production-structured online shopping platform using:
+- Frontend server: React
+- Backend server: Node.js + Express REST API
+- Database server: MongoDB
+
+CURRENT DELIVERY STRATEGY
+Phase 1
+- Create monorepo structure
+- Create frontend and backend runnable skeletons
+- Add initial catalog UI and sample API
+- Keep architecture clean enough for MVP growth
+
+Phase 2
+- Add authentication, cart, wishlist, checkout shell, orders
+- Add admin dashboard and product management
+- Add MongoDB models and seed data
+
+Phase 3
+- Add production hardening, validation, testing, deployment docs
+
+DECISIONS
+- Decision 001: Use a monorepo with separate `apps/web` and `apps/api` folders.
+  Verdict: Approved
+  Reason: Maintains explicit frontend/backend separation while keeping local development simple.
+
+- Decision 002: Start with a fake seeded catalog and fake checkout flow.
+  Verdict: Approved
+  Reason: Matches zero-cost MVP scope and allows rapid iteration without paid services.
+
+- Decision 003: Treat MongoDB as a dedicated database server layer even if local development uses a single local instance or a free cloud tier.
+  Verdict: Approved
+  Reason: Preserves proper 3-tier architecture from the start.
+
+- Decision 004: Use a Nix flake as the standard development environment.
+  Verdict: Approved
+  Reason: Makes the toolchain reproducible, organized, and easier to maintain across sessions and machines.
+
+COMPLETED WORK
+- Created repository root for `shopgood`
+- Defined monorepo workspace structure
+- Started persistent project log/tracker
+- Added Nix as the default development environment approach
+- Installed workspace dependencies
+- Built the frontend successfully
+- Expanded backend product API from a single featured endpoint to a basic catalog API
+- Added search, category filter, and sorting controls to the frontend catalog preview
+- Added a backend package build check script for workspace-level verification
+- Added backend auth foundation with JWT helpers and protected route middleware
+- Added starter backend routes for auth, cart, wishlist, and orders
+- Added MongoDB-ready `User` and `Order` models
+- Added a demo in-memory service layer so MVP flows can work before full DB persistence
+- Added routed frontend shell with pages for home, catalog, cart, wishlist, orders, and account
+- Added frontend session persistence and API service wrappers
+- Added account login/register starter flow and demo account usage path
+- Re-verified frontend and backend builds after the new MVP slice
+- Added product detail API/service path and routed product detail page
+- Added cart quantity update and cart item removal flows
+- Refactored product logic into a dedicated service layer
+- Replaced the pure demo store with a persistence service that supports MongoDB when available and in-memory fallback when not
+- Added a MongoDB-ready `Cart` model
+- Re-verified frontend and backend builds after the product/cart/persistence slice
+- Added profile API support and default address persistence
+- Added address-aware checkout and order detail API support
+- Added demo admin account and admin-only backend routes for summary, users, orders, and products
+- Added frontend admin starter dashboard
+- Added order detail page and account address management UI
+- Re-verified frontend and backend builds after the admin/profile/order-detail slice
+- Added admin product create, edit, and delete workflows
+- Added admin order status update workflow
+- Refactored the product service into a managed mutable store layer for admin operations
+- Added basic admin-side validation for required product fields and positive pricing
+- Re-verified frontend and backend builds after the admin mutation slice
+- Added MongoDB-backed `Product` model and database-aware product service
+- Added API seed script for demo products, users, carts, and orders
+- Kept product/admin flows compatible with in-memory fallback when MongoDB is unavailable
+- Re-verified frontend and backend builds after the persistence-hardening slice
+- Added centralized backend error middleware and async route handling
+- Added reusable validation utilities for auth, addresses, products, and order status
+- Reduced repetitive inline controller validation and standardized API error responses
+- Re-verified frontend and backend builds after the validation/error-handling slice
+- Added backend protection against empty-cart checkout
+- Added checkout success page and post-checkout navigation flow
+- Added cart-page shipping address prefill from saved profile data
+- Re-verified frontend and backend builds after the checkout-polish slice
+- Added richer API health reporting including runtime and database status
+- Added frontend session bootstrap verification against the backend session endpoint
+- Added graceful stale-token cleanup instead of blindly trusting local storage
+- Re-verified frontend and backend builds after the runtime-hardening slice
+- Tightened cart and wishlist service behavior to validate product existence
+- Added deterministic cart initialization for Mongo-backed users
+- Reduced remaining controller-level inconsistency by routing more cart errors through shared error handling
+- Re-verified frontend and backend builds after the commerce-persistence cleanup slice
+- Added backend automated tests for validation, product service behavior, and commerce guardrails
+- Added root and API-level test scripts
+- Added deployment runbook covering frontend, backend, and MongoDB setup
+- Verified `npm run test:api`, `npm run build:api`, and `npm run build:web`
+- Moved frontend API base URL to Vite environment configuration
+- Added frontend `.env.example` for local and deployed API targeting
+- Re-verified `npm run test:api`, `npm run build:api`, and `npm run build:web` after deployment-config cleanup
+
+IN PROGRESS
+- Continue MVP feature layering on top of the catalog foundation
+- Expand MongoDB-backed persistence beyond the current mixed fallback approach
+- Continue persistence cleanup and production hardening
+
+REMAINING MVP WORK
+- Product listing polish and related-product behaviors
+- Auth hardening and profile management
+- Final checkout polish and payment abstraction cleanup
+- Wishlist refinement
+- Admin management persistence and safer mutation flows
+- MongoDB integration polish and operational scripts
+- Final hardening, testing, and deployment docs
+
+PLAN CHANGES
+- Plan Change 001: Nix environment added at the base layer instead of treating environment setup as a later concern.
+  Impact: Better development discipline from day one, no architectural downside.
+
+- Plan Change 002: Use a demo in-memory service layer for authenticated MVP flows before fully switching to MongoDB persistence.
+  Impact: Faster end-to-end MVP progress while preserving the eventual database-backed architecture.
+
+- Plan Change 003: Introduce a mixed persistence service that prefers MongoDB when connected but falls back to in-memory demo data when not.
+  Impact: Preserves local usability and demo reliability while progressively moving the MVP toward the intended database-backed architecture.
+
+- Plan Change 004: Introduce a read-only admin starter before product/order management mutations.
+  Impact: Delivers business visibility earlier while reducing risk from premature admin write operations.
+
+- Plan Change 005: Keep admin mutations in the runtime-managed product service before wiring them to persistent database writes.
+  Impact: Speeds up end-to-end management workflows now while leaving room for a later persistence migration.
+
+- Plan Change 006: Move products into MongoDB-backed persistence before the rest of the domain because products are the highest-leverage admin-managed entity.
+  Impact: Improves the realism of catalog and admin workflows without forcing an all-at-once storage rewrite.
+
+- Plan Change 007: Add centralized validation and error middleware before deeper persistence rewrites.
+  Impact: Reduces regression risk and keeps the growing API surface manageable.
+
+- Plan Change 008: Validate stored frontend sessions against the backend during app bootstrap.
+  Impact: Prevents stale local tokens from producing inconsistent UI state.
+
+VERIFICATION NOTES
+- `npm install` succeeded
+- `npm run build:web` succeeded
+- `npm run build:api` succeeded
+- `npm install react-router-dom bcryptjs jsonwebtoken` succeeded
+- The routed frontend and new backend domain layer both pass build-time verification
+- Product detail route, cart update/remove flow, and mixed persistence layer also pass build-time verification
+- Admin/profile/order-detail additions also pass build-time verification
+- Admin product/order mutation workflows also pass build-time verification
+- MongoDB-backed product service and seed tooling also pass build-time verification
+- Centralized validation/error-handling additions also pass build-time verification
+- Runtime health/session-hardening additions also pass build-time verification
+- Runtime API port binding failed in the current sandbox with `EPERM` on port `4000`
+- MongoDB was not connected during verification, but the API is intentionally able to run on seed data until the DB layer is wired further
+
+OPEN QUESTIONS
+- None blocking for MVP scaffold
